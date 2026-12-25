@@ -184,7 +184,7 @@ function renderBody(project) {
         <div class="figure-grid${availableFigures.length > 1 ? ' figure-grid--cols-2' : ''}">
           ${availableFigures.map((figure) => `
             <figure class="figure-item">
-              <img src="../assets/images/projects/${encodeURIComponent(figure.filename)}" alt="${escapeHtml(figure.caption)}" loading="lazy" />
+              <button type="button" class="zoom" aria-label="Enlarge figure"><img src="../assets/images/projects/${encodeURIComponent(figure.filename)}" alt="${escapeHtml(figure.caption)}" loading="lazy" /></button>
               <figcaption class="figure-item__caption">${escapeHtml(figure.caption)}</figcaption>
             </figure>
           `).join('')}
@@ -244,14 +244,15 @@ function renderRelated(project) {
       const categoryLabel = (categories[0] || 'project').replace('-', ' ');
       return `
         <article class="project-card">
-          <div class="project-card__media">
+          ${p.thumbnail ? `<button type="button" class="project-card__media zoom" aria-label="Enlarge figure"><img src="../assets/images/projects/${p.thumbnail}" alt="${escapeHtml(p.title)} result figure" loading="lazy"></button>` : `<div class="project-card__media">
             <div class="project-card__media-placeholder project-card__media-panel">
               <span class="project-card__media-kicker">${escapeHtml(categoryLabel)}</span>
               <strong class="project-card__media-value">${escapeHtml(p.cardMetric || p.title)}</strong>
               <span class="project-card__media-label">${escapeHtml(p.cardMetricLabel || 'Project snapshot')}</span>
             </div>
-          </div>
+          </div>`}
           <div class="project-card__body">
+${p.thumbnail && p.cardMetric ? `<p class="project-card__metric"><strong>${escapeHtml(p.cardMetric)}</strong> ${escapeHtml(p.cardMetricLabel || '')}</p>` : ''}
             <div class="project-card__tags">${renderProjectTags(p.tag)}</div>
             <h3 class="project-card__title">${escapeHtml(p.title)}</h3>
             <p class="project-card__desc">${escapeHtml(p.shortDesc)}</p>

@@ -418,9 +418,9 @@ function getProjectsByLevel(level) {
   const H = ['Project overview', 'Motivation', 'Methodology', 'My contribution', 'Experimental results', 'Interpretation', 'Limitations'];
   const D = {
     entrap: ['AkmalHusain2003/ENTRAP-Master-Thesis', 'entrap-m45-sky', 'M45 in the thesis notebook: 1,450 HDBSCAN members, 1,689 with ENTRAP.',
-      'Which Gaia DR3 stars belong to an open cluster?', 'Density clustering can miss sparse outskirts and tidal structures.', 'A hybrid of HDBSCAN and sequential persistent-homology entropy.', 'My master’s thesis; the citation lists Arifyanto and Detiena as co-authors.', 'Figures compare ENTRAP with HDBSCAN and with Hunt & Reffert (2023) members.', 'ENTRAP recovers a wider member set.', 'More members does not prove higher accuracy: real clusters have no ground truth.'],
+      'Can a clustering system recover true members that it first rejects as noise?', 'Density clustering can miss sparse outskirts and tidal structures.', 'A hybrid of HDBSCAN and sequential persistent-homology entropy.', 'My master’s thesis; the citation lists Arifyanto and Detiena as co-authors.', 'Figures compare ENTRAP with HDBSCAN and with Hunt & Reffert (2023) members.', 'ENTRAP recovers a wider member set.', 'More members does not prove higher accuracy: real clusters have no ground truth.'],
     gumm: ['AkmalHusain2003/GUMM', 'gumm-vs-gmm-synthetic', 'Across three synthetic scenarios and 20 seeds: median recall about 0.97–0.99, precision about 0.61–0.76.',
-      'Separate structured populations from a uniform background.', 'Membership needs probabilities, not only hard labels.', 'K Gaussians plus one uniform component, fitted by EM, with a Ripley’s K based threshold and OpenMP.', 'Implementation of the GUMM package in my repository.', 'Synthetic comparison with a plain GMM, and an application to NGC 2099.', 'GUMM recovers nearly all injected members but admits contaminants: about a quarter to 40% of predicted members at median precision.', 'A plain GMM has no background class, so it is a weak baseline. GUMM fits far more slowly. NGC 2099 has no ground truth.'],
+      'Separate structured populations from a uniform background.', 'Membership needs probabilities, not only hard labels.', 'K Gaussians plus one uniform component, fitted by EM, with a rotation-elbow threshold, optionally refined by a Ripley’s K test, and OpenMP.', 'Implementation of the GUMM package in my repository.', 'Synthetic comparison with a plain GMM, and an application to NGC 2099.', 'GUMM recovers nearly all injected members but admits contaminants: about a quarter to 40% of predicted members at median precision.', 'A plain GMM has no background class, so it is a weak baseline. GUMM fits far more slowly. NGC 2099 has no ground truth.'],
     easlt: ['AkmalHusain2003/enhanced-automatic-shifted-log', 'easlt-holdout-breast', 'Breast cancer test median Anderson–Darling 4.94 → 1.72 (Yeo-Johnson: 0.59).',
       'Make skewed features closer to normal automatically.', 'Choosing a transform per feature by hand does not scale.', 'Shifted log with Monte Carlo weighted quality scoring.', 'Author of the EASLT package.', 'Held-out comparison with Yeo-Johnson and Quantile transforms.', 'It improves breast cancer data but trails Yeo-Johnson; on macrodata it made normality worse.', 'Version 0.0.5 output depends on the batch, and inversion is not exact.'],
     'brain-tumor-tda': ['AkmalHusain2003/brain-tumor-tda-gradcam', 'brain-tda-sample', 'Held-out AUC 0.991 on 36 images (35 of 36... 34 correct).',
@@ -428,7 +428,7 @@ function getProjectsByLevel(level) {
     'speech-denoising': ['AkmalHusain2003/Simple-Denoising-Using-Deep-Learning', 'speech-spectrogram', 'Demo utterance: PESQ 1.34 → 2.45, STOI 0.884 → 0.922 (recomputed from the WAV files).',
       'Remove background noise from speech.', 'Noise lowers perceived quality and intelligibility.', 'A recurrent-convolutional network (RCNN).', 'The notebook and model in my repository.', 'PESQ and STOI recomputed from the published audio.', 'Both metrics improve on this utterance.', 'One utterance is not a performance estimate.'],
     aspire: ['AkmalHusain2003/ASPIRE', null, 'Ongoing study; the repository publishes the pipeline, not result figures.',
-      'Can an unseen outer planet explain the Kepler-221 configuration?', 'Planet d is out of the resonant chain.', 'Transit timing variations with N-body simulation.', 'Team work with Dr. Silvia Toonen and Dr. Tjarda C. N. Boekholt; my individual share is not itemised in the repository.', 'No result figure or number is available to report.', 'The planet f scenario is a hypothesis under test.', 'Not a detection.'],
+      'Can an unseen outer planet explain the Kepler-221 configuration?', 'Planet d is out of the resonant chain.', 'Transit timing variations with N-body simulation.', 'In a three-person team with Dr. Silvia Toonen and Dr. Tjarda C. N. Boekholt, I built the pipeline from N-body output to synthetic transit light curves.', 'Preliminary results show non-zero timing residuals for planet e.', 'The planet f scenario is a hypothesis under test.', 'Not a detection.'],
   };
   const EXTRA = { entrap: ['entrap-m45-sky', 'entrap-m45-cmd', 'entrap-9cluster-xy'], 
     'brain-tumor-tda': ['brain-tda-sample'], 'speech-denoising': ['speech-spectrogram'] };
@@ -441,5 +441,24 @@ function getProjectsByLevel(level) {
     p.content = text.map((t, i) => `<h2>${H[i]}</h2><p>${t}</p>`).join('')
       + `<h2>Resources</h2><p><a href="https://github.com/${repo}" target="_blank" rel="noopener noreferrer">Source repository</a></p>`
       + `<details><summary>Earlier project notes</summary>${p.content}</details>`;
+  });
+})();
+
+// Plain-language summaries and possible business uses (not deployments).
+(() => {
+  const B = {
+    entrap: ['Recovers borderline records that clustering would discard as noise.', 'customer segmentation, anomaly triage', 'A second pass over rejected records could widen a target audience or prioritise alerts for review. Tested on astronomy data only.'],
+    gumm: ['Separates a target group from background noise, with a probability for every record.', 'niche customer groups, sensor filtering', 'A team can choose its cut-off: reach more prospects, or fewer with more confidence. Not tested on business data.'],
+    easlt: ['Python package that reshapes skewed numbers before modelling.', 'revenue, transaction and claim data', 'Skewed values can distort finance and operations models. Version 0.0.5 is not ready for production scoring: a record can change with its batch.'],
+    'brain-tumor-tda': ['Classifies MRI images and highlights the regions behind each decision.', 'explainable visual inspection', 'A classifier with a heatmap suits inspection work where a person verifies each call. This is not a medical device.'],
+    'speech-denoising': ['Removes background noise from recorded speech.', 'call centres, meetings, transcription', 'Cleaner audio could help reviewers and speech-to-text. Transcription accuracy has not been measured.'],
+    aspire: ['Turns physics simulations into synthetic signals to test hypotheses.', 'simulation and digital twins', 'The redesign cut runtime from about 1–2 days to about 5 minutes, so more scenarios fit in the same compute budget.'],
+  };
+  PROJECTS.forEach((p) => {
+    const [summary, use, detail] = B[p.id];
+    p.shortDesc = `${summary} Possible business use: ${use}.`;
+    p.subtitle = summary;
+    p.content = p.content.replace('<h2>Methodology</h2>', `<h2>Business applications</h2><p>${detail}</p><h2>Methodology</h2>`);
+    if (p.id === 'gumm') p.content = p.content.replace('Source repository</a>', 'Source repository</a> · <a href="https://arxiv.org/abs/2604.23093" target="_blank" rel="noopener noreferrer">Paper</a>');
   });
 })();
