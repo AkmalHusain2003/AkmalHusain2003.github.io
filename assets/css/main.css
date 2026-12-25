@@ -2070,3 +2070,4 @@ body.is-entering {
 .lightbox img{display:block;max-width:92vw;max-height:88vh}
 .lightbox::backdrop{background:rgba(5,8,20,.9)}
 @media (max-width:640px){.project-slider__track > *{flex:0 0 86% !important;min-width:86%;scroll-snap-align:start}}
+.story-figure{margin:.75rem 0 2.5rem;scroll-margin-top:96px}.story-figure img{display:block;width:100%;height:auto}.story-figure figcaption{font-size:.85rem;opacity:.75;margin-top:.5rem}
