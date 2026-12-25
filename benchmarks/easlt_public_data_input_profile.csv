@@ -1,0 +1,3 @@
+variable,description,n,minimum,maximum,negative_count,zero_count,positive_count,skewness,excess_kurtosis,dagostino_pearson_p
+infl,Inflation rate,203,-8.79,14.62,6,1,196,0.7469207682449834,2.3161867911568326,
+realint,Real interest rate,203,-6.79,10.95,52,1,150,0.2456680649385612,1.5669628518004943,

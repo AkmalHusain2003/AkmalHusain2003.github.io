@@ -112,7 +112,7 @@ function renderHeader(project) {
   const tagHtml = renderProjectTags(project.tag);
 
   // Tombol repository HANYA dirender jika repoUrl tersedia. Untuk
-  // project proprietary (mis. ENTRAP), tombol ini digantikan dengan
+  // project source code is not public, tombol ini digantikan dengan
   // label status agar tidak menyiratkan ketersediaan kode yang
   // sebenarnya tidak dipublikasikan — menjaga akurasi representasi
   // status project sesuai data yang tercatat.
@@ -121,7 +121,7 @@ function renderHeader(project) {
          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
          View Repository
        </a>`
-    : `<span class="btn btn--ghost" style="cursor: default;">Code Is Proprietary</span>`;
+    : `<span class="btn btn--ghost" style="cursor: default;">Source Not Public</span>`;
 
   const licenseNoteHtml = project.licenseNote
     ? `<p style="font-size: 0.82rem; color: var(--color-fg-muted); margin-top: 1rem; max-width: 38rem;">${escapeHtml(project.licenseNote)}</p>`
@@ -148,48 +148,53 @@ function renderBody(project) {
   const figuresEl = document.querySelector('[data-project-figures]');
 
   if (bodyEl) {
-    // project.content sudah berupa HTML terstruktur yang ditulis manual
-    // di projects-data.js (bukan teks polos yang perlu di-escape) —
-    // sengaja diperlakukan berbeda dari field teks lain karena memang
-    // dirancang untuk berisi markup (h2, p, ul, dsb).
     bodyEl.innerHTML = project.content;
   }
 
-  if (figuresEl && project.figures && project.figures.length > 0) {
-    const colsClass = project.figures.length > 1 ? ' figure-grid--cols-2' : '';
+  if (!figuresEl) return;
 
-    figuresEl.innerHTML = `
-      <h2>Plots &amp; Results</h2>
-      <div class="figure-grid${colsClass}">
-        ${project.figures
-          .map((fig) => {
-            // Jika field filename sudah diisi (bukan null/kosong), tampilkan
-            // gambar asli dari assets/images/projects/. Selama masih null
-            // (kondisi default saat template ini diserahkan), tampilkan
-            // placeholder eksplisit — supaya jelas terlihat sebagai "belum
-            // diisi" alih-alih img tag rusak (ikon broken-image browser)
-            // yang membingungkan dan terlihat seperti bug, bukan pengingat
-            // yang disengaja.
-            const mediaHtml = fig.filename
-              ? `<img src="../assets/images/projects/${encodeURIComponent(fig.filename)}" alt="${escapeHtml(fig.caption)}" loading="lazy" />`
-              : `<div class="project-card__media-placeholder" style="aspect-ratio: 16/10;">
-                   Placeholder Plot — Replace with Original Image
-                 </div>`;
+  const resultCards = Array.isArray(project.results) ? project.results : [];
+  const resultsHtml = resultCards.length
+    ? `
+      <section class="project-results" aria-labelledby="project-results-title">
+        <h2 id="project-results-title">Results &amp; evidence</h2>
+        <div class="project-results__grid">
+          ${resultCards.map((result) => `
+            <article class="project-result-card">
+              <p class="project-result-card__label">${escapeHtml(result.label)}</p>
+              <p class="project-result-card__value">${escapeHtml(result.value)}</p>
+              <p class="project-result-card__detail">${escapeHtml(result.detail)}</p>
+            </article>
+          `).join('')}
+        </div>
+        ${project.evaluationNote ? `<p class="project-results__note"><strong>How to read these results:</strong> ${escapeHtml(project.evaluationNote)}</p>` : ''}
+      </section>
+    `
+    : '';
 
-            return `
-              <figure class="figure-item">
-                ${mediaHtml}
-                <figcaption class="figure-item__caption">${escapeHtml(fig.caption)}</figcaption>
-              </figure>`;
-          })
-          .join('')}
-      </div>
-    `;
-  } else if (figuresEl) {
-    figuresEl.innerHTML = '';
-  }
+  // Never show a broken-image or fake-plot placeholder. Figure captions
+  // are retained in projects-data.js until the original figure file is added.
+  const availableFigures = Array.isArray(project.figures)
+    ? project.figures.filter((figure) => Boolean(figure.filename))
+    : [];
+  const figuresHtml = availableFigures.length
+    ? `
+      <section class="project-figures" aria-labelledby="project-figures-title">
+        <h2 id="project-figures-title">Plots &amp; supporting figures</h2>
+        <div class="figure-grid${availableFigures.length > 1 ? ' figure-grid--cols-2' : ''}">
+          ${availableFigures.map((figure) => `
+            <figure class="figure-item">
+              <img src="../assets/images/projects/${encodeURIComponent(figure.filename)}" alt="${escapeHtml(figure.caption)}" loading="lazy" />
+              <figcaption class="figure-item__caption">${escapeHtml(figure.caption)}</figcaption>
+            </figure>
+          `).join('')}
+        </div>
+      </section>
+    `
+    : '';
+
+  figuresEl.innerHTML = `${resultsHtml}${figuresHtml}`;
 }
-
 function renderSidebar(project) {
   const sidebarEl = document.querySelector('[data-project-sidebar]');
   if (!sidebarEl) return;
@@ -234,16 +239,23 @@ function renderRelated(project) {
   }
 
   const cardsHtml = relatedProjects
-    .map(
-      (p) => `
+    .map((p) => {
+      const categories = Array.isArray(p.category) ? p.category : [p.category];
+      const categoryLabel = (categories[0] || 'project').replace('-', ' ');
+      return `
         <article class="project-card">
           <div class="project-card__media">
-            <div class="project-card__media-placeholder">${escapeHtml(p.category.replace('-', ' '))}</div>
+            <div class="project-card__media-placeholder project-card__media-panel">
+              <span class="project-card__media-kicker">${escapeHtml(categoryLabel)}</span>
+              <strong class="project-card__media-value">${escapeHtml(p.cardMetric || p.title)}</strong>
+              <span class="project-card__media-label">${escapeHtml(p.cardMetricLabel || 'Project snapshot')}</span>
+            </div>
           </div>
           <div class="project-card__body">
             <div class="project-card__tags">${renderProjectTags(p.tag)}</div>
             <h3 class="project-card__title">${escapeHtml(p.title)}</h3>
             <p class="project-card__desc">${escapeHtml(p.shortDesc)}</p>
+            ${p.proofPoint ? `<div class="project-card__proof"><span>Evidence snapshot</span><p>${escapeHtml(p.proofPoint)}</p></div>` : ''}
             <div class="project-card__footer">
               <a href="project.html?id=${encodeURIComponent(p.id)}" class="project-card__link">
                 See More Details
@@ -251,8 +263,8 @@ function renderRelated(project) {
               </a>
             </div>
           </div>
-        </article>`
-    )
+        </article>`;
+    })
     .join('');
 
   relatedEl.innerHTML = `

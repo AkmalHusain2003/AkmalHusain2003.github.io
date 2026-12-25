@@ -214,12 +214,18 @@ function renderProjectPreview() {
     return `
       <article class="project-card reveal reveal--up" data-reveal-index="${index}" data-category="${escapeHtml(categoryTokens.join(' '))}">
         <div class="project-card__media">
-          <div class="project-card__media-placeholder">${escapeHtml(projectCategory.replace('-', ' '))}</div>
+          <div class="project-card__media-placeholder project-card__media-panel">
+            <span class="project-card__media-kicker">${escapeHtml(projectCategory.replace('-', ' '))}</span>
+            <strong class="project-card__media-value">${escapeHtml(project.cardMetric || project.title)}</strong>
+            <span class="project-card__media-label">${escapeHtml(project.cardMetricLabel || 'Project snapshot')}</span>
+          </div>
         </div>
         <div class="project-card__body">
           <div class="project-card__tags">${projectTags}</div>
           <h3 class="project-card__title">${escapeHtml(project.title)}</h3>
           <p class="project-card__desc">${escapeHtml(project.shortDesc)}</p>
+          ${project.thumbnail ? `<img class="project-card__thumb" src="assets/images/projects/${project.thumbnail}" alt="" loading="lazy">` : ""}
+          ${project.proofPoint ? `<div class="project-card__proof"><span>Evidence snapshot</span><p>${escapeHtml(project.proofPoint)}</p></div>` : ''}
           <div class="project-card__tech">${techHtml}</div>
           <div class="project-card__footer">
             <a href="pages/project.html?id=${encodeURIComponent(project.id)}" class="project-card__link">

@@ -34,7 +34,7 @@
   --color-accent-5: #87c5a4;   /* hijau sage — untuk volunteering */
 
   /* Tipografi */
-  --font-family: 'Source Sans Pro', 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-family: 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
   --font-family-mono: 'JetBrains Mono', 'Courier New', monospace;
   --font-weight-normal: 400;
   --font-weight-semibold: 600;
@@ -1008,6 +1008,43 @@ body.menu-open .menu-overlay__inner {
     linear-gradient(135deg, rgba(111,195,223,0.08), rgba(141,130,196,0.08));
 }
 
+.project-card__media-panel {
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background:
+    radial-gradient(circle at 85% 18%, rgba(123,241,255,0.13), transparent 34%),
+    linear-gradient(135deg, rgba(111,195,223,0.10), rgba(141,130,196,0.12));
+}
+
+.project-card__media-kicker {
+  color: var(--color-highlight);
+  font-size: 0.65rem;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.project-card__media-value {
+  color: var(--color-fg-bold);
+  font-family: var(--font-family);
+  font-size: clamp(1.65rem, 3vw, 2.55rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.project-card__media-label {
+  max-width: 22rem;
+  color: var(--color-fg-light);
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+
 .project-card__body {
   flex: 1 1 auto;
   padding: 1.5rem;
@@ -1050,6 +1087,28 @@ body.menu-open .menu-overlay__inner {
   font-size: 0.9rem;
   flex: 1;
   margin-bottom: 1.1rem;
+}
+
+.project-card__proof {
+  border-left: 2px solid var(--color-accent-1);
+  padding-left: 0.85rem;
+  margin: 0 0 1.15rem;
+}
+
+.project-card__proof span {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--color-highlight);
+  font-family: var(--font-family-mono);
+  font-size: 0.62rem;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.project-card__proof p {
+  color: var(--color-fg-light);
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 .project-card__tech {
@@ -1813,6 +1872,75 @@ body.is-entering {
   padding: 0;
 }
 
+/* Results section: evidence is presented with its evaluation scope,
+   not as unqualified headline numbers. */
+.project-results {
+  margin-bottom: 2.75rem;
+}
+
+.project-results h2,
+.project-figures h2 {
+  margin-top: 0;
+  margin-bottom: 1.1rem;
+}
+
+.project-results__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.project-result-card {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(23,29,66,0.92), rgba(20,26,56,0.78));
+}
+
+.project-result-card__label {
+  margin-bottom: 0.45rem;
+  color: var(--color-fg-muted);
+  font-family: var(--font-family-mono);
+  font-size: 0.67rem;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.project-result-card__value {
+  margin-bottom: 0.55rem;
+  color: var(--color-highlight);
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.project-result-card__detail {
+  color: var(--color-fg-light);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.project-results__note {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent-2);
+  border-radius: var(--radius-sm);
+  background: rgba(20,26,56,0.55);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.project-results__note strong {
+  color: var(--color-fg);
+}
+
+.project-figures {
+  margin-top: 2.75rem;
+}
+
 /* Grid figur (plot hasil) — mendukung 1 atau 2 kolom tergantung jumlah
    gambar yang disuplai per project (lihat properti `figures` di
    projects-data.js), sehingga plot tunggal tidak "kesepian" di grid dua
@@ -1919,7 +2047,12 @@ body.is-entering {
     grid-template-columns: 1fr;
   }
 
+  .project-results__grid {
+    grid-template-columns: 1fr;
+  }
+
   .project-sidebar {
     flex-direction: column;
   }
 }
+.project-card__thumb{width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border-radius:4px;margin-bottom:.75rem}

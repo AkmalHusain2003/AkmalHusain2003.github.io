@@ -1,12 +1,12 @@
 # Muhammad Akmal Husain — Portfolio
 
-Personal portfolio for my work in computational science, machine learning, scientific software, and astrophysics.
+Personal portfolio documenting my work in computational science, astronomy, statistical learning, machine learning, and scientific software.
 
 **Live portfolio:** https://akmalhusain2003.github.io
 
 ## About
 
-I am a computational scientist with an M.Sc. in Computational Science and a B.Sc. in Astronomy from Institut Teknologi Bandung. My work focuses on statistical learning, unsupervised machine learning, topological data analysis, and performance-oriented scientific computing.
+I came to computational science through astronomy. I work across statistical learning, machine learning, simulation, and scientific software, with a particular interest in making the assumptions and evidence behind computational results clear.
 
 ## Portfolio Sections
 

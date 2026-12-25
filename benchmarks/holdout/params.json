@@ -1,0 +1,819 @@
+{
+ "Diabetes": {
+  "EASLT": {
+   "age": {
+    "complexity": "mild_issues",
+    "beta": -5.0,
+    "global_shift": 1.1072256316073539,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "bmi": {
+    "complexity": "mild_issues",
+    "beta": 4.989999999999787,
+    "global_shift": 1.0891974838246286,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "bp": {
+    "complexity": "mild_issues",
+    "beta": 1.9999999999998508,
+    "global_shift": 1.1123988025440843,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "s1": {
+    "complexity": "mild_issues",
+    "beta": 1.7199999999998568,
+    "global_shift": 1.1088932827598985,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "s2": {
+    "complexity": "already_normal",
+    "beta": 0,
+    "global_shift": 0,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "s3": {
+    "complexity": "mild_issues",
+    "beta": 1.759999999999856,
+    "global_shift": 1.102307050517416,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "s4": {
+    "complexity": "mild_issues",
+    "beta": 2.1099999999998484,
+    "global_shift": 1.0763945037500033,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "s5": {
+    "complexity": "mild_issues",
+    "beta": -5.0,
+    "global_shift": 1.1043655242111543,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "s6": {
+    "complexity": "mild_issues",
+    "beta": -5.0,
+    "global_shift": 1.1377672256900029,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   }
+  },
+  "YeoJohnson_lambda": {
+   "age": 3.716967308113206,
+   "bmi": -4.069044581272413,
+   "bp": -1.6856712969616026,
+   "s1": -1.9302579246512013,
+   "s2": -2.460287613943609,
+   "s3": -5.600532531188043,
+   "s4": -5.8989203980052505,
+   "s5": -1.84434795238084,
+   "s6": -0.8798902886340866
+  }
+ },
+ "Breast cancer": {
+  "EASLT": {
+   "mean radius": {
+    "complexity": "mild_issues",
+    "beta": 0.009999999999893205,
+    "global_shift": 0.2683505999999997,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "mean texture": {
+    "complexity": "already_normal",
+    "beta": 0,
+    "global_shift": 0,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.002512562814070352
+    }
+   },
+   "mean perimeter": {
+    "complexity": "mild_issues",
+    "beta": 0.009999999999893205,
+    "global_shift": 1.8235980000000005,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "mean area": {
+    "complexity": "needs_transformation",
+    "beta": 0.009999999999829257,
+    "global_shift": 21.423569999999998,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.010050251256281407
+    }
+   },
+   "mean smoothness": {
+    "complexity": "already_normal",
+    "beta": 0,
+    "global_shift": 0,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.002512562814070352
+    }
+   },
+   "mean compactness": {
+    "complexity": "mild_issues",
+    "beta": 0.009999999999893205,
+    "global_shift": 0.1,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "mean concavity": {
+    "complexity": "mild_issues",
+    "beta": 0.0,
+    "global_shift": 1.0,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.002512562814070352
+    }
+   },
+   "mean concave points": {
+    "complexity": "mild_issues",
+    "beta": 0.0,
+    "global_shift": 1.0,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "mean symmetry": {
+    "complexity": "already_normal",
+    "beta": 0,
+    "global_shift": 0,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.002512562814070352
+    }
+   },
+   "mean fractal dimension": {
+    "complexity": "mild_issues",
+    "beta": 0.0,
+    "global_shift": 0.1,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.010050251256281407
+    }
+   },
+   "radius error": {
+    "complexity": "needs_transformation",
+    "beta": 0.009999999999829257,
+    "global_shift": 0.1,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "adaptive",
+     "limits": [
+      0.006030150753768844,
+      0.006030150753768844
+     ],
+     "outlier_percentage": 0.020100502512562814,
+     "aggressive": true
+    }
+   },
+   "texture error": {
+    "complexity": "mild_issues",
+    "beta": 0.009999999999893205,
+    "global_shift": 0.1,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.005025125628140704
+    }
+   },
+   "perimeter error": {
+    "complexity": "needs_transformation",
+    "beta": 0.009999999999829257,
+    "global_shift": 0.10934174999999993,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "adaptive",
+     "limits": [
+      0.008291457286432161,
+      0.008291457286432161
+     ],
+     "outlier_percentage": 0.02763819095477387,
+     "aggressive": true
+    }
+   },
+   "area error": {
+    "complexity": "needs_transformation",
+    "beta": 0.009999999999829257,
+    "global_shift": 1.3410116999999997,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "adaptive",
+     "limits": [
+      0.011306532663316582,
+      0.011306532663316582
+     ],
+     "outlier_percentage": 0.03768844221105527,
+     "aggressive": true
+    }
+   },
+   "smoothness error": {
+    "complexity": "needs_transformation",
+    "beta": 0.0,
+    "global_shift": 0.1,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.01256281407035176
+    }
+   },
+   "compactness error": {
+    "complexity": "needs_transformation",
+    "beta": 0.0,
+    "global_shift": 0.1,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.01256281407035176
+    }
+   },
+   "concavity error": {
+    "complexity": "needs_transformation",
+    "beta": 0.0,
+    "global_shift": 1.0,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.01256281407035176
+    }
+   },
+   "concave points error": {
+    "complexity": "needs_transformation",
+    "beta": 0.0,
+    "global_shift": 1.0,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.010050251256281407
+    }
+   },
+   "symmetry error": {
+    "complexity": "needs_transformation",
+    "beta": 0.0,
+    "global_shift": 0.1,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "adaptive",
+     "limits": [
+      0.0067839195979899495,
+      0.0067839195979899495
+     ],
+     "outlier_percentage": 0.022613065326633167,
+     "aggressive": true
+    }
+   },
+   "fractal dimension error": {
+    "complexity": "needs_transformation",
+    "beta": 0.0,
+    "global_shift": 0.1,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "adaptive",
+     "limits": [
+      0.007537688442211055,
+      0.007537688442211055
+     ],
+     "outlier_percentage": 0.02512562814070352,
+     "aggressive": true
+    }
+   },
+   "worst radius": {
+    "complexity": "mild_issues",
+    "beta": 0.009999999999893205,
+    "global_shift": 0.3402567,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.002512562814070352
+    }
+   },
+   "worst texture": {
+    "complexity": "already_normal",
+    "beta": 0,
+    "global_shift": 0,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "worst perimeter": {
+    "complexity": "mild_issues",
+    "beta": 0.009999999999893205,
+    "global_shift": 2.4322052999999992,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.002512562814070352
+    }
+   },
+   "worst area": {
+    "complexity": "needs_transformation",
+    "beta": 0.009999999999829257,
+    "global_shift": 31.038230999999993,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.01507537688442211
+    }
+   },
+   "worst smoothness": {
+    "complexity": "already_normal",
+    "beta": 0,
+    "global_shift": 0,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "worst compactness": {
+    "complexity": "mild_issues",
+    "beta": 0.009999999999893205,
+    "global_shift": 0.1,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.005025125628140704
+    }
+   },
+   "worst concavity": {
+    "complexity": "mild_issues",
+    "beta": 3.309999999999823,
+    "global_shift": 1.0,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "worst concave points": {
+    "complexity": "already_normal",
+    "beta": 0,
+    "global_shift": 0,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "worst symmetry": {
+    "complexity": "needs_transformation",
+    "beta": 0.009999999999829257,
+    "global_shift": 0.1,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.007537688442211055
+    }
+   },
+   "worst fractal dimension": {
+    "complexity": "mild_issues",
+    "beta": 0.0,
+    "global_shift": 0.1,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.002512562814070352
+    }
+   }
+  },
+  "YeoJohnson_lambda": {
+   "mean radius": -0.7041913805024393,
+   "mean texture": -0.09696179986759183,
+   "mean perimeter": -0.6166890441455414,
+   "mean area": -0.2772402233258019,
+   "mean smoothness": -13.50696155460457,
+   "mean compactness": -8.242220836972173,
+   "mean concavity": -7.978207353691295,
+   "mean concave points": -14.420053862380977,
+   "mean symmetry": -7.923381816022187,
+   "mean fractal dimension": -57.34342957336057,
+   "radius error": -3.664864016702886,
+   "texture error": -0.841809303104416,
+   "perimeter error": -0.9618657151375626,
+   "area error": -0.4771560167223247,
+   "smoothness error": -174.18718567483464,
+   "compactness error": -35.729857136537696,
+   "concavity error": -21.779378631028404,
+   "concave points error": -54.19322905628615,
+   "symmetry error": -75.78005946702397,
+   "fractal dimension error": -272.0602339070504,
+   "worst radius": -0.8356262668063907,
+   "worst texture": 0.16705917023366998,
+   "worst perimeter": -0.6929536745238041,
+   "worst area": -0.35260006800468713,
+   "worst smoothness": -6.596684701169282,
+   "worst compactness": -3.082295039097028,
+   "worst concavity": -1.7822810304001102,
+   "worst concave points": -3.3253267678182867,
+   "worst symmetry": -5.79973759849758,
+   "worst fractal dimension": -26.180480871176794
+  }
+ },
+ "US macrodata": {
+  "EASLT": {
+   "infl": {
+    "complexity": "mild_issues",
+    "beta": 3.199999999999825,
+    "global_shift": 6.650964999999999,
+    "transformed": true,
+    "method": "feng_shifted_log",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.0
+    }
+   },
+   "realint": {
+    "complexity": "already_normal",
+    "beta": 0,
+    "global_shift": 0,
+    "transformed": false,
+    "method": "standardize_only",
+    "optimal_weights": {
+     "normality": 0.35,
+     "skewness": 0.35,
+     "kurtosis": 0.2,
+     "stability": 0.1
+    },
+    "winsorizing": {
+     "method": "none",
+     "reason": "low_outlier_percentage",
+     "outlier_pct": 0.007042253521126761
+    }
+   }
+  },
+  "YeoJohnson_lambda": {
+   "infl": 0.7524423728514932,
+   "realint": 0.9277191307883128
+  }
+ }
+}
